@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>อัตราแลกเปลี่ยน | Currency Exchange</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>อัตราแลกเปลี่ยน</h1>
+    <p class="subtitle">Bank of Thailand</p>
+  </header>
+
+  <main class="container">
+
+    <!-- ส่วนที่ 1: แสดงอัตราแลกเปลี่ยนปัจจุบันของสกุลเงินหลัก -->
+    <section class="card">
+      <div class="card-header">
+        <h2>อัตราแลกเปลี่ยนล่าสุด</h2>
+        <div class="header-actions">
+          <span id="lastUpdated" class="last-updated"></span>
+          <button id="refreshBtn" class="btn btn-secondary">รีเฟรช</button>
+        </div>
+      </div>
+
+      <div id="ratesGrid" class="rates-grid">
+        <!-- การ์ดอัตราแลกเปลี่ยนแต่ละสกุลเงินจะถูกสร้างด้วย JavaScript ที่นี่ -->
+        <p class="loading-text">กำลังโหลดข้อมูล...</p>
+      </div>
+    </section>
+
+    <!-- ส่วนที่ 2: ระบบแปลงสกุลเงิน -->
+    <section class="card">
+      <h2>แปลงสกุลเงิน</h2>
+
+      <div class="converter">
+        <div class="converter-row">
+          <input type="number" id="amountInput" value="1" min="0" step="any" placeholder="จำนวนเงิน" />
+          <select id="fromCurrency"></select>
+        </div>
+
+        <button id="swapBtn" class="btn btn-icon" title="สลับสกุลเงิน">⇄</button>
+
+        <div class="converter-row">
+          <input type="text" id="resultOutput" readonly placeholder="ผลลัพธ์" />
+          <select id="toCurrency"></select>
+        </div>
+      </div>
+
+      <p id="rateInfo" class="rate-info">-</p>
+    </section>
+
+    <!-- ส่วนที่ 3: กราฟย้อนหลัง -->
+    <section class="card">
+      <h2>กราฟย้อนหลัง</h2>
+      <div class="chart-controls">
+        <label>
+          สกุลเงิน:
+          <select id="chartCurrency"></select>
+        </label>
+        <label>
+          ช่วงเวลา:
+          <select id="chartDays">
+            <option value="7">7 วัน</option>
+            <option value="30" selected>30 วัน</option>
+            <option value="90">90 วัน</option>
+            <option value="180">180 วัน</option>
+          </select>
+        </label>
+      </div>
+      <canvas id="historyChart" height="120"></canvas>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>ข้อมูลจาก Bank of Thailand Open Data API — เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน</p>
+  </footer>
+
+  <!-- ใช้ Chart.js (CDN) สำหรับวาดกราฟย้อนหลัง -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/converter.js"></script>
+  <script src="/js/chart.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
